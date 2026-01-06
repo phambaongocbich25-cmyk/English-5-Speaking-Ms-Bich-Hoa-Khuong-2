@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>English 5 Speaking – Hoa Khuong 2</title>
+
+<style>
+body {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background: linear-gradient(135deg,#dbefff,#fff9e6);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 22px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1 { text-align: center; color: #0d47a1; }
+h2 { text-align: center; color: #ff9800; }
+h3 { color: #2e7d32; }
+
+select, input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #bbdefb;
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-size: 16px;
+    margin: 8px 6px 0 0;
+    cursor: pointer;
+}
+button:hover { background: #0d47a1; }
+
+.card {
+    background: #f9fbff;
+    padding: 15px;
+    border-radius: 16px;
+    margin-top: 15px;
+    border: 2px dashed #bbdefb;
+}
+
+.star { font-size: 32px; }
+
+/* ===== CERTIFICATE ===== */
+.certificate {
+    display: none;
+    margin-top: 35px;
+    padding: 40px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#ffffff,#f1f8ff);
+    border: 6px double #ffb300;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.certificate::before {
+    content: "🎖️";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 44px;
+    background: white;
+    padding: 0 14px;
+}
+
+.school-name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0d47a1;
+    margin-bottom: 10px;
+}
+
+.cert-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #e65100;
+    margin: 12px 0;
+}
+
+.cert-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1b5e20;
+    margin: 8px 0;
+}
+
+.cert-class {
+    font-size: 18px;
+    color: #37474f;
+    margin-bottom: 12px;
+}
+
+.cert-unit {
+    font-size: 18px;
+    color: #333;
+}
+
+.cert-stars {
+    font-size: 34px;
+    margin: 14px 0;
+}
+
+.signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    font-size: 14px;
+    color: #333;
+}
+
+.sign-box {
+    width: 45%;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎤 English 5 Speaking Practice</h1>
+<h2>🌟 Hoa Khuong 2 Primary School 🌟</h2>
+
+<div class="card">
+<h3>👧🧒 Student Information</h3>
+<input type="text" id="studentNameInput" placeholder="✏️ Enter your full name">
+<input type="text" id="studentClassInput" placeholder="🏫 Enter your class (e.g. 5/2)">
+</div>
+
+<div class="card">
+<h3>🎯 Choose Speaking Mode</h3>
+<select id="mode">
+    <option value="unit">📘 Speaking by Unit (SGK)</option>
+    <option value="free">🎈 Free Speaking</option>
+</select>
+</div>
+
+<div class="card" id="unitBox">
+<h3>📚 Choose Unit</h3>
+<select id="unit">
+<option value="1">Unit 1 – All about me</option>
+<option value="2">Unit 2 – Our homes</option>
+<option value="3">Unit 3 – My foreign friends</option>
+<option value="4">Unit 4 – Our free-time activities</option>
+<option value="5">Unit 5 – My future job</option>
+<option value="6">Unit 6 – Our school rooms</option>
+<option value="7">Unit 7 – Our favourite school activities</option>
+<option value="8">Unit 8 – In our classroom</option>
+<option value="9">Unit 9 – Our outdoor activities</option>
+<option value="10">Unit 10 – Our school trip</option>
+</select>
+
+<p><b>💡 Suggested sentence:</b></p>
+<p id="suggestion"></p>
+
+<button onclick="playSample()">🔊 Listen to Sample</button>
+</div>
+
+<div class="card">
+<h3>🎙 Student Speaking</h3>
+<textarea id="studentText" rows="3"
+placeholder="🎧 Your speaking content will appear here..."></textarea>
+<br>
+<button onclick="startSpeak()">🎤 Start Speaking</button>
+<button onclick="stopSpeak()">⏹ Stop</button>
+</div>
+
+<div class="card">
+<h3>⭐ Speaking Result</h3>
+<div id="result"></div>
+</div>
+
+<div class="certificate" id="certificate">
+    <div class="school-name">Hoa Khuong 2 Primary School</div>
+    <div class="cert-title">CERTIFICATE OF ENGLISH SPEAKING</div>
+
+    <p>This certificate is proudly presented to</p>
+    <div class="cert-name" id="certName"></div>
+    <div class="cert-class" id="certClass"></div>
+
+    <p>for successfully completing</p>
+    <div class="cert-unit" id="certUnit"></div>
+
+    <p><b>English Speaking Practice – Grade 5</b></p>
+    <div class="cert-stars" id="certStars"></div>
+
+    <p>👏 Keep practising English every day!</p>
+
+    <div class="signatures">
+        <div class="sign-box">
+            <b>Principal</b><br>
+            Tran Thi Kim Yen
+        </div>
+        <div class="sign-box">
+            <b>Teacher</b><br>
+            Pham Thi Ngoc Bich
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+🎒 Learn English with joy – Speak with confidence!
+</div>
+
+</div>
+
+<audio id="clap">
+<source src="https://www.soundjay.com/human/applause-8.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+recognition.lang = "en-GB";
+recognition.continuous = false;
+
+const unitData = {
+1:{title:"Unit 1 – All about me",text:"My name is Minh. I live in the countryside. I like swimming."},
+2:{title:"Unit 2 – Our homes",text:"I live in a house. My address is 65 Le Loi Street."},
+3:{title:"Unit 3 – My foreign friends",text:"My friend is friendly and helpful. He is Vietnamese."},
+4:{title:"Unit 4 – Our free-time activities",text:"In my free time, I usually read books."},
+5:{title:"Unit 5 – My future job",text:"I'd like to be a teacher because I want to teach children."},
+6:{title:"Unit 6 – Our school rooms",text:"Go past the music room and turn right."},
+7:{title:"Unit 7 – Our favourite school activities",text:"I like reading books because it is interesting."},
+8:{title:"Unit 8 – In our classroom",text:"The crayons are on the table."},
+9:{title:"Unit 9 – Our outdoor activities",text:"We were at the campsite last week."},
+10:{title:"Unit 10 – Our school trip",text:"They visited Ba Na Hills and played games."}
+};
+
+function updateUnit(){
+    const u=document.getElementById("unit").value;
+    document.getElementById("suggestion").innerText=unitData[u].text;
+}
+document.getElementById("unit").onchange=updateUnit;
+updateUnit();
+
+function playSample(){
+    const u=new SpeechSynthesisUtterance(
+        document.getElementById("suggestion").innerText
+    );
+    u.lang="en-GB";
+    speechSynthesis.speak(u);
+}
+
+function startSpeak(){recognition.start();}
+function stopSpeak(){recognition.stop();}
+
+recognition.onresult=e=>{
+    const text=e.results[0][0].transcript;
+    document.getElementById("studentText").value=text;
+    evaluate(text);
+};
+
+function evaluate(text){
+    let stars=3;
+    if(text.length>30) stars=4;
+    if(text.length>50) stars=5;
+
+    const starIcons="⭐".repeat(stars);
+    document.getElementById("result").innerHTML="<div class='star'>"+starIcons+"</div>";
+
+    const name=document.getElementById("studentNameInput").value||"A student";
+    const className=document.getElementById("studentClassInput").value||"Class 5";
+    const unit=document.getElementById("unit").value;
+
+    document.getElementById("certName").innerText=name;
+    document.getElementById("certClass").innerText="Class: "+className;
+    document.getElementById("certUnit").innerText="✔ "+unitData[unit].title;
+    document.getElementById("certStars").innerText=starIcons;
+
+    document.getElementById("certificate").style.display="block";
+    document.getElementById("clap").play();
+}
+</script>
+
+</body>
+</html>
